@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="result-container" style="max-width: 600px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <h1 style="color: #1d3557;">Test Results</h1>
+
+    <div id="score-card" style="margin: 2rem 0;">
+        <h2 id="score-display" style="font-size: 3rem; color: #e63946; margin: 0;">0</h2>
+        <p>Total Score</p>
+    </div>
+
+    <div class="stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+        <div class="stat-item" style="padding: 1rem; background: #f8f9fa; border-radius: 4px;">
+            <strong id="total-q" style="display: block; font-size: 1.5rem;">0</strong>
+            <span>Total Questions</span>
+        </div>
+        <div class="stat-item" style="padding: 1rem; background: #f8f9fa; border-radius: 4px;">
+            <strong id="attempted-q" style="display: block; font-size: 1.5rem;">0</strong>
+            <span>Attempted</span>
+        </div>
+        <div class="stat-item" style="padding: 1rem; background: #d4edda; border-radius: 4px;">
+            <strong id="correct-q" style="display: block; font-size: 1.5rem; color: #155724;">0</strong>
+            <span>Correct</span>
+        </div>
+        <div class="stat-item" style="padding: 1rem; background: #f8d7da; border-radius: 4px;">
+            <strong id="incorrect-q" style="display: block; font-size: 1.5rem; color: #721c24;">0</strong>
+            <span>Incorrect</span>
+        </div>
+    </div>
+
+    <a href="/" class="btn btn-primary">Back to Home</a>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const resultData = localStorage.getItem('testResult');
+        if (!resultData) {
+            alert('No result found. Redirecting to home.');
+            window.location.href = '/';
+            return;
+        }
+
+        const result = JSON.parse(resultData);
+
+        document.getElementById('score-display').innerText = result.score;
+        document.getElementById('total-q').innerText = result.total_questions;
+        document.getElementById('attempted-q').innerText = result.attempted;
+        document.getElementById('correct-q').innerText = result.correct;
+        document.getElementById('incorrect-q').innerText = result.incorrect;
+
+        // Optional: Clear storage so refreshing doesn't show old result?
+        // Or keep it so they can see it. Let's keep it.
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="instructions-container">
+    <h1 id="test-title">Loading...</h1>
+
+    <div class="instructions-list">
+        <h3>Instructions:</h3>
+        <ul>
+            <li>The test contains <span id="q-count"></span> questions.</li>
+            <li>Total duration is <span id="duration"></span> minutes.</li>
+            <li>Each correct answer awards marks as per question weightage.</li>
+            <li>Negative marking applies for incorrect answers.</li>
+            <li>Do not refresh the page once the test starts.</li>
+        </ul>
+    </div>
+
+    <div class="agreement-section">
+        <label>
+            <input type="checkbox" id="agree-check"> I have read and understood the instructions.
+        </label>
+        <br><br>
+        <button id="start-btn" class="btn btn-primary" disabled>Start Test</button>
+    </div>
+</div>
+
+<script>
+    const testId = {{ test_id }};
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch(`/api/tests/${testId}`);
+            const test = await response.json();
+
+            document.getElementById('test-title').textContent = test.title;
+            document.getElementById('q-count').textContent = test.question_count;
+            document.getElementById('duration').textContent = test.duration_minutes;
+
+            const startBtn = document.getElementById('start-btn');
+            const checkBox = document.getElementById('agree-check');
+
+            checkBox.addEventListener('change', (e) => {
+                startBtn.disabled = !e.target.checked;
+            });
+
+            startBtn.addEventListener('click', () => {
+                window.location.href = `/tests/${testId}/start`;
+            });
+
+        } catch (error) {
+            console.error('Error loading instructions:', error);
+        }
+    });
+</script>
+{% endblock %}

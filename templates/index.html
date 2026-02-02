@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Live Tests & Quizzes</h1>
+    <div id="test-list" class="test-grid">
+        <!-- Tests will be loaded here -->
+        <p>Loading tests...</p>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
