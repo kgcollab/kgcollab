@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="test-layout">
+    <div class="question-area">
+        <div class="header-section">
+            <h2 id="test-title">Loading...</h2>
+            <div id="question-header">
+                <h3>Question <span id="current-q-num">1</span></h3>
+                <span id="marks-info" class="badge"></span>
+            </div>
+        </div>
+
+        <div id="question-text" class="question-text">Loading question...</div>
+
+        <div id="options-container" class="options-container">
+            <ul id="options-list" class="options-list"></ul>
+        </div>
+
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-secondary" disabled>Previous</button>
+            <button id="clear-btn" class="btn btn-secondary">Clear Response</button>
+            <button id="mark-review-btn" class="btn btn-secondary">Mark for Review & Next</button>
+            <button id="save-next-btn" class="btn btn-primary">Save & Next</button>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="timer" id="timer">00:00:00</div>
+
+        <h4>Question Palette</h4>
+        <div class="palette-legend">
+            <!-- Add legend items here if needed -->
+        </div>
+        <div id="palette" class="question-palette">
+            <!-- Palette items will be generated here -->
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <button id="submit-btn" class="btn btn-primary" style="background-color: #28a745;">Submit Test</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const TEST_ID = {{ test_id }};
+</script>
+<script src="{{ url_for('static', filename='js/test.js') }}"></script>
+{% endblock %}
